@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--obs-0);
+    color: var(--obs-ink);
+    font-family: var(--font-body);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--obs-0);
+    color: var(--obs-ink);
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bright warm daylight Leaflet map styling (Clay-inspired airy tones) */
+.obsidian-map {
+  background: #f3ede0 !important;
+  font-family: var(--font-body) !important;
+}
+
+.obsidian-map .leaflet-tile-pane {
+  filter: saturate(0.75) sepia(0.08) contrast(0.98) brightness(1.03);
+}
+
+.obsidian-map .leaflet-control-attribution {
+  background: rgba(255, 250, 240, 0.92) !important;
+  color: #374151 !important;
+  font-size: 12px !important;
+  padding: 2px 8px !important;
+  border-radius: 6px 0 0 0;
+}
+
+.obsidian-map .leaflet-control-attribution a {
+  color: #1d4ed8 !important;
+}
+
+.obsidian-map .leaflet-control-zoom a {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border-color: #d7ccb8 !important;
+}
+
+.obsidian-map .leaflet-control-zoom a:hover {
+  background: #f6efe2 !important;
+}
+
+.obsidian-map .leaflet-popup-content-wrapper {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border: 1px solid #d7ccb8 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.14) !important;
+}
+
+.obsidian-map .leaflet-popup-tip {
+  background: #ffffff !important;
+}
+
+@keyframes beacon-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-beacon {
+  animation: beacon-ring 2s var(--ease-out) infinite;
+}
+
+@keyframes float-soft {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 4.8s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-soft 5.6s ease-in-out 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

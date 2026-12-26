@@ -44,14 +44,6 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- Team section -->
-  <url>
-    <loc>https://meet6338-x.github.io/Pulses.life/#team</loc>
-    <lastmod>2025-09-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
   <!-- Get started / Early access -->
   <url>
     <loc>https://meet6338-x.github.io/Pulses.life/#get-started</loc>

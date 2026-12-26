@@ -1,0 +1,46 @@
+:root {
+  /* Bright Clay-Inspired Warm Cream Surfaces */
+  --obs-0: #fffaf0;
+  --obs-1: #ffffff;
+  --obs-2: #f6efe2;
+  --obs-3: #ede4d3;
+  --obs-line: #e4dac8;
+  --obs-line-strong: #c9bca5;
+  --obs-ink: #111827;
+  --obs-ink-muted: #4b5563;
+  --obs-ink-dim: #6b7280;
+
+  /* Secondary Clean Editorial Bone */
+  --bone-0: #f7f2e8;
+  --bone-1: #ffffff;
+  --bone-line: #dfd5c2;
+  --bone-line-strong: #c2b49b;
+  --bone-ink: #111827;
+  --bone-ink-muted: #4b5563;
+
+  /* Vibrant Saturated Tactile Accents (WCAG AA+ on white/cream) */
+  --pulse: #047857;
+  --pulse-bright: #10b981;
+  --pulse-dark: #065f46;
+  --pulse-soft: #d1fae5;
+  --cobalt: #1d4ed8;
+  --cobalt-soft: #dbeafe;
+  --ochre: #b45309;
+  --ochre-soft: #fef3c7;
+  --coral: #be123c;
+  --coral-soft: #ffe4e6;
+  --emergency: #be123c;
+  --emergency-dark: #9f1239;
+  --emergency-soft: #ffe4e6;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+
+  /* Fonts injected by next/font/google */
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-body: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
