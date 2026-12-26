@@ -80,7 +80,7 @@ class _UserContextScreenState extends State<UserContextScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'SAMVED-VAKR health intelligence uses these details to personalize your safety alerts.',
+                      'Pulses.life health intelligence uses these details to personalize your safety alerts.',
                       style: TextStyle(
                         fontSize: 15,
                         height: 1.5,

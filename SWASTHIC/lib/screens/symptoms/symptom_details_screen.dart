@@ -112,7 +112,7 @@ class _SymptomDetailsScreenState extends State<SymptomDetailsScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Help SAMVED-VAKR analyze your condition by providing severity and duration.',
+                        'Help Pulses.life analyze your condition by providing severity and duration.',
                         style: TextStyle(
                           fontSize: 14,
                           height: 1.4,

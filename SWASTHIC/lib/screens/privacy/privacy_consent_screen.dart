@@ -77,7 +77,7 @@ class _PrivacyConsentScreenState extends State<PrivacyConsentScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Text(
-                      'SWASTHIC (SAMVED-VAKR) uses anonymized health data to protect our city. Learn how we handle your information ethically.',
+                      'SWASTHIC uses anonymized health data to protect our city. Learn how we handle your information ethically.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 14,

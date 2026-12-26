@@ -90,7 +90,7 @@ class _SelectSymptomsScreenState extends State<SelectSymptomsScreen> {
         title: Column(
           children: [
             Text(
-              'SAMVED-VAKR',
+              'Pulses.life',
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.w600,
