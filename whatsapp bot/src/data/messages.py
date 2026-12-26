@@ -29,7 +29,7 @@ WELCOME_HI = (
 EMERGENCY_EN = (
     "🚨 *EMERGENCY DETECTED* 🚨\n\n"
     "This sounds like a medical emergency.\n\n"
-    "🔴 *Call 108 IMMEDIATELY*\n"
+    "🔴 *Call 108 IMMEDIATELY* (or *112* National Emergency)\n"
     "_(National Ambulance Service — Free)_\n\n"
     "🏥 Go to your nearest *Government Hospital Emergency* department.\n\n"
     "Do NOT wait. Call 108 now.\n\n"
@@ -39,11 +39,11 @@ EMERGENCY_EN = (
 EMERGENCY_HI = (
     "🚨 *आपात स्थिति पहचानी गई* 🚨\n\n"
     "यह एक चिकित्सा आपातकाल जैसा लग रहा है।\n\n"
-    "🔴 *अभी 108 पर कॉल करें*\n"
+    "🔴 *अभी 108 पर कॉल करें* (या *112* राष्ट्रीय आपातकाल)\n"
     "_(राष्ट्रीय एम्बुलेंस सेवा — निःशुल्क)_\n\n"
     "🏥 तुरंत नजदीकी *सरकारी अस्पताल के Emergency* विभाग जाएं।\n\n"
     "देर मत करें। अभी 108 डायल करें।\n\n"
-    "⚠️ _Pulses.life केवल एक तriage गाइड है।_"
+    "⚠️ _Pulses.life केवल एक ट्रायज गाइड है।_"
 )
 
 NOT_UNDERSTOOD_EN = (

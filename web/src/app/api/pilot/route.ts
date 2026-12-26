@@ -44,19 +44,45 @@ export async function POST(request: NextRequest) {
 
   const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
   const referenceId = `PL-2026-${suffix}`;
+  const receivedAt = new Date().toISOString();
+  const webhookUrl = process.env.PILOT_WEBHOOK_URL?.trim();
+  let forwarded = false;
+
+  if (webhookUrl && webhookUrl.startsWith('https://')) {
+    try {
+      const res = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          referenceId,
+          name,
+          contact,
+          organizationType,
+          region: region || 'India',
+          receivedAt,
+        }),
+        signal: AbortSignal.timeout(4000),
+      });
+      forwarded = res.ok;
+    } catch {
+      forwarded = false;
+    }
+  }
 
   return NextResponse.json(
     {
       ok: true,
       referenceId,
-      mode: 'ephemeral-demo',
+      mode: forwarded ? 'webhook-delivered' : 'ephemeral-demo',
       summary: {
         name,
         organizationType,
         region: region || 'India',
-        receivedAt: new Date().toISOString(),
+        receivedAt,
       },
-      note: 'Validated server-side via Next.js API route (ephemeral preview — connect a database or webhook before production intake).',
+      note: forwarded
+        ? 'Request validated and forwarded to the configured pilot webhook.'
+        : 'Validated server-side via Next.js API route (set PILOT_WEBHOOK_URL in Vercel env for persistence).',
     },
     { status: 201 },
   );
