@@ -1,0 +1,35 @@
+name: Deploy pulses.life
+
+on:
+  push:
+    branches: [master]
+    paths: ["web/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-web
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_ORG_ID: team_gA4Qa6agXIrVPxpLjHenMjYU
+      VERCEL_PROJECT_ID: prj_hHeKYMTX7dGQMymbY0aQsenO0X6q
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: web
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the token is set
+        run: test -n "$VERCEL_TOKEN" || { echo "::error::Add the VERCEL_TOKEN secret first"; exit 1; }
+      - name: Deploy
+        run: npx --yes vercel@69.2.0 deploy --prod --yes --token "$VERCEL_TOKEN"
+      - name: Check the live site
+        run: curl --fail --silent --show-error --retry 5 --retry-all-errors https://pulses.life/api/health
